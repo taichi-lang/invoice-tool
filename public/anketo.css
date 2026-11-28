@@ -1,0 +1,45 @@
+/* ---------------------------------------------------------- お客様アンケート用紙(/anketo)
+
+   このページだけの規則を別ファイルに置く。
+   用紙は A4 縦1枚で、style.css の .paper と @page をそのまま使う。**ここでは @page を持たない。**
+   お客様がペンで丸や印をつける紙なので、□ の箱と書く線を大きめにとる。 */
+
+.ak-paper p { margin: 0; }
+.ak-paper { overflow-wrap: anywhere; }
+
+.ak-title {
+  margin-top: 4mm !important;
+  padding-bottom: 3mm;
+  border-bottom: 2pt solid #000;
+  text-align: center;
+  font-size: 22pt;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: .06em;
+}
+.ak-greeting { margin-top: 4mm !important; font-size: 11pt; line-height: 1.7; }
+
+.ak-list { margin-top: 4mm; }
+.ak-q { padding: 2.2mm 1mm 2.4mm; border-bottom: .5pt solid #bbb; break-inside: avoid; }
+.ak-qtext { display: flex; gap: 2mm; font-size: 12pt; font-weight: 700; line-height: 1.5; }
+.ak-qno { flex: 0 0 auto; }
+.ak-qbody { min-width: 0; }
+
+.ak-opts { display: flex; flex-wrap: wrap; gap: 2mm 7mm; margin-top: 2.5mm !important; padding-left: 7mm; }
+.ak-opt { display: inline-flex; align-items: center; gap: 1.8mm; font-size: 11pt; line-height: 1.4; white-space: nowrap; }
+.ak-box { display: inline-block; width: 4.2mm; height: 4.2mm; border: 1pt solid #000; }
+
+.ak-free { margin-top: 1mm; padding-left: 7mm; }
+.ak-line { display: block; height: 6.5mm; border-bottom: .8pt solid #555; }
+
+.ak-thanks { margin-top: 5mm !important; text-align: center; font-size: 11.5pt; line-height: 1.6; }
+
+.ak-sign { margin-top: 5mm; text-align: center; }
+.ak-shop { min-height: 7mm; font-size: 15pt; font-weight: 700; line-height: 1.4; }
+.ak-contact { margin-top: 1.5mm !important; font-size: 10pt; line-height: 1.6; }
+
+/* 入力: 質問の文を広く、答え方と選択肢を横に */
+.ak-q-in { display: grid; grid-template-columns: 2fr 1fr 2fr; gap: 8px; }
+@media (max-width: 520px) {
+  .ak-q-in { grid-template-columns: 1fr; }
+}

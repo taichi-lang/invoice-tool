@@ -55,6 +55,7 @@ const NO_EXIT_PAGES = [
   'seiriken.html',
   'point-card.html',
   'coupon.html',
+  'anketo.html',
   'aisatsujo.html',
   'inshi.html',
   'legal.html',

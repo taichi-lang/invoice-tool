@@ -64,6 +64,7 @@ const NO_AD_PAGES = [
   'seiriken.html',
   'point-card.html',
   'coupon.html',
+  'anketo.html',
   'aisatsujo.html',
   'inshi.html',
   'legal.html',

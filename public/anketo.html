@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お客様アンケート用紙を無料で作成 — 質問を入れてA4で印刷</title>
+<meta name="description" content="開店したお店のお客様アンケートを、ワードなしで作りたいですか。質問を6つまで入れ、答え方を5段階・はい/いいえ・選択肢・自由記入から選ぶと、A4のアンケート用紙をPDFにできる無料ツールです。登録不要で、入力内容は送信されません。">
+<meta property="og:title" content="お客様アンケート用紙を無料で作成 — 質問を入れてA4で印刷">
+<meta property="og:description" content="開店したお店のお客様アンケートを、ワードなしで作りたいですか。質問を6つまで入れ、答え方を5段階・はい/いいえ・選択肢・自由記入から選ぶと、A4のアンケート用紙をPDFにできる無料ツールです。登録不要で、入力内容は送信されません。">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://invoice-tool-kohl.vercel.app/anketo">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/anketo.css">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<header class="site-header">
+  <p class="site-name">アンケート用紙ジェネレーター</p>
+  <p class="tagline">お客様に書いてもらう1枚 / 登録不要 / <strong>入力内容は送信されません</strong></p>
+  <nav class="site-nav">
+    <a href="/">請求書をつくる</a>
+    <a href="/mitsumorisho">見積書をつくる</a>
+    <a href="/nohinsho">納品書をつくる</a>
+    <a href="/ryoshusho">領収書をつくる</a>
+    <a href="/soufujo">送付状をつくる</a>
+    <a href="/inshi">収入印紙を調べる</a>
+    <a href="/guide/">解説記事</a>
+    <a href="/kaigyo">開業の手順</a>
+  </nav>
+</header>
+
+<main class="layout">
+
+  <h1 class="page-title no-print">お客様アンケート用紙を無料で作成 — 質問を入れてA4で印刷</h1>
+
+  <!-- ============ 入力パネル ============ -->
+  <section class="editor no-print" aria-label="入力フォーム">
+
+    <details class="card" open>
+      <summary>1. 見出しとあいさつ</summary>
+      <div class="grid2">
+        <label>見出しをえらぶ
+          <select id="akTitlePreset">
+            <option value="お客様アンケート">お客様アンケート</option>
+            <option value="アンケートのお願い">アンケートのお願い</option>
+            <option value="ご意見をお聞かせください">ご意見をお聞かせください</option>
+            <option value="custom">自分で書く</option>
+          </select>
+        </label>
+        <label>見出し(「自分で書く」のとき・14字まで)
+          <input type="text" id="akTitleCustom" placeholder="例: ご来店アンケート">
+        </label>
+        <label>あいさつ(任意・60字まで)
+          <input type="text" id="akGreeting" placeholder="例: 本日はご来店ありがとうございます。よりよいお店にするため、ご協力をお願いします。">
+        </label>
+      </div>
+    </details>
+
+    <details class="card" open>
+      <summary>2. 質問と答え方(6つまで)</summary>
+      <div class="ak-q-in">
+        <label>1問目の質問
+          <input type="text" id="akQ1" placeholder="例: ご来店のきっかけを教えてください。">
+        </label>
+        <label>答え方
+          <select id="akKind1">
+            <option value="five">5段階(とても満足〜とても不満)</option>
+            <option value="yesno">はい・いいえ</option>
+            <option value="choice">選択肢から選ぶ</option>
+            <option value="free">自由に書く欄</option>
+          </select>
+        </label>
+        <label>選択肢(「、」で区切る・5つまで)
+          <input type="text" id="akChoices1" placeholder="例: 駅前の看板、チラシ、SNS、知人の紹介、通りがかり">
+        </label>
+      </div>
+      <div class="ak-q-in">
+        <label>2問目の質問
+          <input type="text" id="akQ2" placeholder="例: 本日のサービスはいかがでしたか。">
+        </label>
+        <label>答え方
+          <select id="akKind2">
+            <option value="five">5段階(とても満足〜とても不満)</option>
+            <option value="yesno">はい・いいえ</option>
+            <option value="choice">選択肢から選ぶ</option>
+            <option value="free">自由に書く欄</option>
+          </select>
+        </label>
+        <label>選択肢(「、」で区切る・5つまで)
+          <input type="text" id="akChoices2" placeholder="例: 店内、テイクアウト、配達">
+        </label>
+      </div>
+      <div class="ak-q-in">
+        <label>3問目の質問
+          <input type="text" id="akQ3" placeholder="例: また来たいと思いますか。">
+        </label>
+        <label>答え方
+          <select id="akKind3">
+            <option value="five">5段階(とても満足〜とても不満)</option>
+            <option value="yesno">はい・いいえ</option>
+            <option value="choice">選択肢から選ぶ</option>
+            <option value="free">自由に書く欄</option>
+          </select>
+        </label>
+        <label>選択肢(「、」で区切る・5つまで)
+          <input type="text" id="akChoices3" placeholder="例: 店内、テイクアウト、配達">
+        </label>
+      </div>
+      <div class="ak-q-in">
+        <label>4問目の質問
+          <input type="text" id="akQ4" placeholder="例: ご意見・ご要望をご自由にお書きください。">
+        </label>
+        <label>答え方
+          <select id="akKind4">
+            <option value="five">5段階(とても満足〜とても不満)</option>
+            <option value="yesno">はい・いいえ</option>
+            <option value="choice">選択肢から選ぶ</option>
+            <option value="free">自由に書く欄</option>
+          </select>
+        </label>
+        <label>選択肢(「、」で区切る・5つまで)
+          <input type="text" id="akChoices4" placeholder="例: 店内、テイクアウト、配達">
+        </label>
+      </div>
+      <details>
+        <summary>5問目と6問目</summary>
+      <div class="ak-q-in">
+        <label>5問目の質問
+          <input type="text" id="akQ5">
+        </label>
+        <label>答え方
+          <select id="akKind5">
+            <option value="five">5段階(とても満足〜とても不満)</option>
+            <option value="yesno">はい・いいえ</option>
+            <option value="choice">選択肢から選ぶ</option>
+            <option value="free">自由に書く欄</option>
+          </select>
+        </label>
+        <label>選択肢(「、」で区切る・5つまで)
+          <input type="text" id="akChoices5" placeholder="例: 店内、テイクアウト、配達">
+        </label>
+      </div>
+      <div class="ak-q-in">
+        <label>6問目の質問
+          <input type="text" id="akQ6">
+        </label>
+        <label>答え方
+          <select id="akKind6">
+            <option value="five">5段階(とても満足〜とても不満)</option>
+            <option value="yesno">はい・いいえ</option>
+            <option value="choice">選択肢から選ぶ</option>
+            <option value="free">自由に書く欄</option>
+          </select>
+        </label>
+        <label>選択肢(「、」で区切る・5つまで)
+          <input type="text" id="akChoices6" placeholder="例: 店内、テイクアウト、配達">
+        </label>
+      </div>
+      </details>
+      <p class="hint">質問の文を入れた問いだけが、入れた順に「Q1.」「Q2.」と番号をつけて紙に出ます。選択肢は「選択肢から選ぶ」のときだけ使い、「、」か「,」で区切って5つまで(1つ10字まで)入れます。「自由に書く欄」は3行の線を引きます。</p>
+    </details>
+
+    <details class="card" open>
+      <summary>3. お礼・店の名前・連絡先</summary>
+      <div class="grid2">
+        <label>お礼のひとこと(任意・40字まで)
+          <input type="text" id="akThanks" placeholder="例: ご協力ありがとうございました。">
+        </label>
+        <label>店や事務所の名前(20字まで)
+          <input type="text" id="akShop" placeholder="カフェ山田">
+        </label>
+        <label>連絡先(任意・40字まで)
+          <input type="text" id="akContact" placeholder="例: メール info@example.com">
+        </label>
+      </div>
+      <p class="hint">空けた欄は、紙に出ません。お客様のお名前や連絡先を書いてもらう欄は、このツールでは作りません。</p>
+    </details>
+
+    <div class="actions">
+      <button type="button" id="akPrint" class="btn-main">PDFとして保存 / 印刷</button>
+      <button type="button" id="akClear" class="btn-sub danger">入力をすべて消す</button>
+    </div>
+
+    <ul class="hint warn" id="akProblems" hidden></ul>
+
+    <p class="privacy-note">
+      入力した内容は<strong>お使いのブラウザの中だけ</strong>で処理され、サーバーへ送信・保存されることはありません。
+      下書きはこの端末の localStorage に保存されます(「入力をすべて消す」で削除できます)。
+    </p>
+
+    <section class="card pro-card">
+      <h2>あわせて使うもの</h2>
+      <ul class="guide-links">
+        <li><a href="/point-card">ポイントカードをつくる(また来てもらうためのスタンプカード)</a></li>
+        <li><a href="/coupon">クーポン券をつくる(アンケートのお礼に渡す券)</a></li>
+        <li><a href="/kaigyo">開業したらやること — 書類の順番</a></li>
+      </ul>
+    </section>
+
+  </section>
+
+  <!-- ============ プレビュー(印刷対象) ============ -->
+  <section class="preview" aria-label="プレビュー">
+    <div id="akSheet"></div>
+  </section>
+
+</main>
+
+<article class="article no-print">
+
+  <h2>アンケートは「選んで答える問い」を先に、「書く問い」を最後に置く</h2>
+  <p>お客様がアンケートに使ってくれる時間は、お会計を待つあいだの1〜2分ほどです。<strong>□に印をつけるだけで終わる問いを先に並べ、自由に書いてもらう問いは最後に1つ</strong>にすると、途中でやめられにくくなります。</p>
+  <p>開店してすぐのお店なら、聞くことは次の3つで足ります。</p>
+  <ol>
+    <li><strong>どこで知ったか</strong> — チラシ・看板・SNS のどれが効いたかが分かり、次にお金をかける先を決められる</li>
+    <li><strong>満足したか</strong> — 5段階で聞くと、月ごとに比べられる</li>
+    <li><strong>また来たいか</strong> — はい・いいえで聞くと、数えるのが楽になる</li>
+  </ol>
+
+  <h2>書き方の例 — 開店したカフェのアンケート</h2>
+  <p>質問を4つにした場合の例です。</p>
+
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>質問</th><th>答え方</th><th>選択肢</th></tr></thead>
+    <tbody>
+      <tr><td>ご来店のきっかけを教えてください。</td><td>選択肢から選ぶ</td><td>駅前の看板、チラシ、SNS、知人の紹介、通りがかり</td></tr>
+      <tr><td>本日のサービスはいかがでしたか。</td><td>5段階</td><td>(とても満足〜とても不満が自動で出る)</td></tr>
+      <tr><td>また来たいと思いますか。</td><td>はい・いいえ</td><td>(はい・いいえが自動で出る)</td></tr>
+      <tr><td>ご意見・ご要望をご自由にお書きください。</td><td>自由に書く欄</td><td>(3行の線が出る)</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>1つの質問で2つのことを聞かない</h3>
+  <p>「味と接客はいかがでしたか」と聞くと、味は良くて接客が悪かった人は答えられません。<strong>聞きたいことが2つあるなら、質問を2つに分けます。</strong>このツールは6つまで質問を入れられます。</p>
+
+  <h3>選択肢には「その他」を入れておく</h3>
+  <p>「どこで知ったか」の選択肢に当てはまらない人もいます。5つ目を「その他」にしておくと、答えに迷った人が空欄のまま残さずにすみます。</p>
+
+  <h3>お礼の券をつけると、書いてもらいやすい</h3>
+  <p>書いてくれた方に次回使える券を渡すお店もあります。券は<a href="/coupon">クーポン券のページ</a>で、名刺の大きさで10枚ずつ刷れます。</p>
+
+  <h2>お名前や連絡先の欄を足すとき</h2>
+  <p>このツールは、<strong>お客様のお名前・住所・電話番号・メールを書いてもらう欄を作りません</strong>。名前や連絡先を集めると、何に使うかを示したり、集めた紙を安全にしまったりする手間が増えるためです。</p>
+  <p>どうしても連絡先を集めたいときは、使いみち(例: 新メニューのお知らせを送る)を紙に書き、集めた紙の置き場所を決めてから始めてください。個人情報の扱いの決まりは、個人情報保護委員会の案内や専門家に確かめてください。</p>
+
+  <h2>集めたあとにやること</h2>
+  <ul>
+    <li><strong>月に1回、数える。</strong>「どこで知ったか」の印の数を数えると、チラシと看板のどちらが効いているかが分かります</li>
+    <li><strong>自由に書く欄は、全部読む。</strong>数えられない声のほうに、直すところが書いてあることが多いです</li>
+    <li><strong>直したことを店内で知らせる。</strong>「いただいた声で、こう変えました」と貼り出すと、次も書いてもらえます</li>
+  </ul>
+
+  <h2>このツールで扱わないこと</h2>
+  <p>このツールが作るのは、<strong>質問を並べたアンケート用紙そのもの</strong>までです。答えの集計・記録・送信はしません。お名前や連絡先を集めるときの決まり(個人情報の扱い)や、お礼の券が景品の決まりに触れるかどうかも扱いません。一般的な説明であり、個別の判断は専門家にご確認ください。</p>
+
+  <a class="cta" href="/kaigyo">
+    <strong>開業したらやること — 書類の順番</strong>
+    <span>見積書から領収書、開店の張り紙やポイントカードまで、無料のツールを並べています</span>
+  </a>
+
+</article>
+
+<footer class="site-footer">
+  <p><a href="/">請求書をつくる</a> ・ <a href="/mitsumorisho">見積書をつくる</a> ・ <a href="/ryoshusho">領収書をつくる</a> ・ <a href="/nohinsho">納品書をつくる</a> ・ <a href="/soufujo">送付状をつくる</a> ・ <a href="/inshi">収入印紙を調べる</a> ・ <a href="/legal">免責事項・プライバシー</a></p>
+  <p class="small">本サイトの記事は制度の一般的な説明であり、税務判断を行うものではありません。</p>
+  <p class="small sister">運営者の他のサイト:
+    <a href="https://seal-generator.vercel.app/">会社印ジェネレーター</a> ・
+    <a href="https://kougu-erabido.vercel.app/">工具えらび堂</a> ・
+    <a href="https://seido-web.vercel.app/">星導Seido</a> ・
+    <a href="https://www.amazon.co.jp/dp/B0HCW64VV7">書籍『ひとり社長・フリーランスの請求書&amp;インボイス実務』</a>
+  </p>
+</footer>
+
+<script src="/anketo-core.js"></script>
+<script src="/anketo.js"></script>
+</body>
+</html>
