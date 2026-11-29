@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>金種表を無料で作成 — 枚数を入れて自動計算、A4で印刷</title>
+<meta name="description" content="レジ締めの金種表を、エクセルなしで作りたいですか。お札と硬貨の枚数を入れると金額と合計を自動で計算し、釣り銭準備金とレジの記録から過不足まで出して、A4でPDFにできる無料ツールです。白紙で刷って手書きにも使えます。登録不要で、入力内容は送信されません。">
+<meta property="og:title" content="金種表を無料で作成 — 枚数を入れて自動計算、A4で印刷">
+<meta property="og:description" content="レジ締めの金種表を、エクセルなしで作りたいですか。お札と硬貨の枚数を入れると金額と合計を自動で計算し、釣り銭準備金とレジの記録から過不足まで出して、A4でPDFにできる無料ツールです。白紙で刷って手書きにも使えます。登録不要で、入力内容は送信されません。">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://invoice-tool-kohl.vercel.app/kinshu">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/kinshu.css">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<header class="site-header">
+  <p class="site-name">金種表ジェネレーター</p>
+  <p class="tagline">レジ締めの1枚 / 登録不要 / <strong>入力内容は送信されません</strong></p>
+  <nav class="site-nav">
+    <a href="/">請求書をつくる</a>
+    <a href="/mitsumorisho">見積書をつくる</a>
+    <a href="/nohinsho">納品書をつくる</a>
+    <a href="/ryoshusho">領収書をつくる</a>
+    <a href="/soufujo">送付状をつくる</a>
+    <a href="/inshi">収入印紙を調べる</a>
+    <a href="/guide/">解説記事</a>
+    <a href="/kaigyo">開業の手順</a>
+  </nav>
+</header>
+
+<main class="layout">
+
+  <h1 class="page-title no-print">金種表を無料で作成 — 枚数を入れて自動計算、A4で印刷</h1>
+
+  <!-- ============ 入力パネル ============ -->
+  <section class="editor no-print" aria-label="入力フォーム">
+
+    <details class="card" open>
+      <summary>1. 日付・レジ・数えた人</summary>
+      <div class="grid2">
+        <label>日付(任意・16字まで)
+          <input type="text" id="ksDate" placeholder="例: 2026年12月1日(火)">
+        </label>
+        <label>レジの名前(任意・12字まで)
+          <input type="text" id="ksRegister" placeholder="例: 1番レジ">
+        </label>
+        <label>数えた人(任意・12字まで)
+          <input type="text" id="ksStaff" placeholder="例: 山田">
+        </label>
+        <label>店や事務所の名前(任意・20字まで)
+          <input type="text" id="ksShop" placeholder="カフェ山田">
+        </label>
+      </div>
+    </details>
+
+    <details class="card" open>
+      <summary>2. お札と硬貨の枚数</summary>
+      <div class="ks-in">
+        <label>1万円札(枚)
+          <input type="text" id="ksY10000" inputmode="numeric" autocomplete="off">
+        </label>
+        <label>5千円札(枚)
+          <input type="text" id="ksY5000" inputmode="numeric" autocomplete="off">
+        </label>
+        <label>2千円札(枚)
+          <input type="text" id="ksY2000" inputmode="numeric" autocomplete="off">
+        </label>
+        <label>千円札(枚)
+          <input type="text" id="ksY1000" inputmode="numeric" autocomplete="off">
+        </label>
+        <label>500円玉(枚)
+          <input type="text" id="ksY500" inputmode="numeric" autocomplete="off">
+        </label>
+        <label>100円玉(枚)
+          <input type="text" id="ksY100" inputmode="numeric" autocomplete="off">
+        </label>
+        <label>50円玉(枚)
+          <input type="text" id="ksY50" inputmode="numeric" autocomplete="off">
+        </label>
+        <label>10円玉(枚)
+          <input type="text" id="ksY10" inputmode="numeric" autocomplete="off">
+        </label>
+        <label>5円玉(枚)
+          <input type="text" id="ksY5" inputmode="numeric" autocomplete="off">
+        </label>
+        <label>1円玉(枚)
+          <input type="text" id="ksY1" inputmode="numeric" autocomplete="off">
+        </label>
+      </div>
+      <p class="hint">数えた枚数を入れると、金種ごとの金額と合計を計算して紙に出します。空けた欄は紙でも空いたままです。<strong>1つも入れなければ、手で書く白紙の金種表</strong>として刷れます。棒金(50枚巻き)は、本数 × 50 を枚数に足して入れてください。</p>
+      <p class="ks-total" id="ksTotal" aria-live="polite"></p>
+    </details>
+
+    <details class="card" open>
+      <summary>3. 照合(任意)</summary>
+      <div class="grid2">
+        <label>釣り銭準備金(円)
+          <input type="text" id="ksFloat" inputmode="numeric" autocomplete="off" placeholder="例: 30000">
+        </label>
+        <label>レジの記録の現金売上(円)
+          <input type="text" id="ksRecorded" inputmode="numeric" autocomplete="off" placeholder="例: 84320">
+        </label>
+        <label>1枚に刷る数
+          <select id="ksPer">
+            <option value="1">1回分(A4に大きく)</option>
+            <option value="2">2回分(A4を上下に分ける)</option>
+          </select>
+        </label>
+      </div>
+      <p class="hint">数えた現金から釣り銭準備金を引いた額を「現金売上」とし、レジ(または売上の控え)に記録された現金売上と比べて、過不足を出します。空けた欄があると、その先の計算は空欄のまま出ます。</p>
+    </details>
+
+    <div class="actions">
+      <button type="button" id="ksPrint" class="btn-main">PDFとして保存 / 印刷</button>
+      <button type="button" id="ksClear" class="btn-sub danger">入力をすべて消す</button>
+    </div>
+
+    <ul class="hint warn" id="ksProblems" hidden></ul>
+
+    <p class="privacy-note">
+      入力した内容は<strong>お使いのブラウザの中だけ</strong>で処理され、サーバーへ送信・保存されることはありません。
+      下書きはこの端末の localStorage に保存されます(「入力をすべて消す」で削除できます)。
+    </p>
+
+    <section class="card pro-card">
+      <h2>あわせて使うもの</h2>
+      <ul class="guide-links">
+        <li><a href="/nyukin">入金伝票をつくる(現金で受け取ったお金を書き残すとき)</a></li>
+        <li><a href="/shukkin">出金伝票をつくる(レジのお金で払い、領収書が出ないとき)</a></li>
+        <li><a href="/ryoshusho">領収書をつくる</a></li>
+        <li><a href="/kaigyo">開業したらやること — 書類の順番</a></li>
+      </ul>
+    </section>
+
+  </section>
+
+  <!-- ============ プレビュー(印刷対象) ============ -->
+  <section class="preview" aria-label="プレビュー">
+    <div id="ksSheet"></div>
+  </section>
+
+</main>
+
+<article class="article no-print">
+
+  <h2>金種表は「数えた現金」と「レジの記録」を、毎日1回くらべる紙</h2>
+  <p>金種表(きんしゅひょう)は、レジの中のお金を1万円札・千円札・100円玉…と種類ごとに数えて、枚数と金額を書き出す表です。お店では、閉店後にレジを締めるときに使います。</p>
+  <p>数えた合計から<strong>朝に入れておいた釣り銭(釣り銭準備金)を引くと、その日の現金売上</strong>になります。これがレジに記録された現金売上と同じなら、その日のお金は合っています。</p>
+
+  <h2>記入例 — 釣り銭3万円で始めたカフェの1日</h2>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>金種</th><th>枚数</th><th>金額</th></tr></thead>
+    <tbody>
+      <tr><td>1万円札</td><td>5</td><td>50,000円</td></tr>
+      <tr><td>5千円札</td><td>3</td><td>15,000円</td></tr>
+      <tr><td>千円札</td><td>28</td><td>28,000円</td></tr>
+      <tr><td>500円玉</td><td>22</td><td>11,000円</td></tr>
+      <tr><td>100円玉</td><td>81</td><td>8,100円</td></tr>
+      <tr><td>50円玉</td><td>20</td><td>1,000円</td></tr>
+      <tr><td>10円玉</td><td>98</td><td>980円</td></tr>
+      <tr><td>5円玉</td><td>20</td><td>100円</td></tr>
+      <tr><td>1円玉</td><td>140</td><td>140円</td></tr>
+      <tr><td><strong>合計</strong></td><td></td><td><strong>114,320円</strong></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>合計 114,320円 − 釣り銭準備金 30,000円 = 現金売上 84,320円。レジの記録も 84,320円なら<strong>過不足なし</strong>です。</p>
+
+  <h3>数える順番は「大きいお札から」</h3>
+  <p>1万円札から1円玉へ、額の大きいほうから数えると、途中で手が止まっても金額の大きい数え間違いが先に片づきます。硬貨は10枚ずつ積むと数えやすく、棒金(50枚巻き)は本数 × 50 枚として入れます。</p>
+
+  <h3>次の日の釣り銭を先に分けておく</h3>
+  <p>数え終わったら、翌朝の釣り銭準備金の分(例: 3万円)を、千円札と硬貨で先に分けて残しておくと、朝のレジの準備がすぐ終わります。残りが、その日に入金・保管する売上です。</p>
+
+  <h2>過不足が出たとき</h2>
+  <ul>
+    <li><strong>もう一度、数え直す。</strong>いちばん多い原因は数え間違いです。別の人が数えると見つかりやすくなります</li>
+    <li><strong>レジ以外のお金の出し入れを思い出す。</strong>レジから小口の買い物代を出した、両替をした、などが記録されていないことがあります。出したお金は<a href="/shukkin">出金伝票</a>に残しておくと、あとで合わせられます</li>
+    <li><strong>原因が分からなくても、過不足の額と日付を書いて残す。</strong>このツールの紙には「過不足」の欄と、数えた人・確認した人の印の欄があります</li>
+  </ul>
+
+  <h2>このツールで扱わないこと</h2>
+  <p>このツールがするのは、<strong>枚数 × 額面の足し算と、準備金・レジの記録との引き算</strong>までです。過不足の原因を調べること、帳簿にどう付けるか(現金過不足の勘定科目など)、税務の判断はしません。一般的な説明であり、帳簿の付け方は税理士などの専門家にご確認ください。</p>
+
+  <a class="cta" href="/kaigyo">
+    <strong>開業したらやること — 書類の順番</strong>
+    <span>見積書から領収書、開店の張り紙やレジ締めの金種表まで、無料のツールを並べています</span>
+  </a>
+
+</article>
+
+<footer class="site-footer">
+  <p><a href="/">請求書をつくる</a> ・ <a href="/mitsumorisho">見積書をつくる</a> ・ <a href="/ryoshusho">領収書をつくる</a> ・ <a href="/nohinsho">納品書をつくる</a> ・ <a href="/soufujo">送付状をつくる</a> ・ <a href="/inshi">収入印紙を調べる</a> ・ <a href="/legal">免責事項・プライバシー</a></p>
+  <p class="small">本サイトの記事は制度の一般的な説明であり、税務判断を行うものではありません。</p>
+  <p class="small sister">運営者の他のサイト:
+    <a href="https://seal-generator.vercel.app/">会社印ジェネレーター</a> ・
+    <a href="https://kougu-erabido.vercel.app/">工具えらび堂</a> ・
+    <a href="https://seido-web.vercel.app/">星導Seido</a> ・
+    <a href="https://www.amazon.co.jp/dp/B0HCW64VV7">書籍『ひとり社長・フリーランスの請求書&amp;インボイス実務』</a>
+  </p>
+</footer>
+
+<script src="/kinshu-core.js"></script>
+<script src="/kinshu.js"></script>
+</body>
+</html>

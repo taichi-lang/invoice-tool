@@ -1,0 +1,72 @@
+/* ---------------------------------------------------------- 金種表(/kinshu)
+
+   このページだけの規則を別ファイルに置く。
+   用紙は A4 縦で、style.css の .paper と @page をそのまま使う。**ここでは @page を持たない。**
+   「1枚に2回分」のときは A4 を上下に分け、あいだに切り取り線を引く。
+   手で書いても使うので、枚数・金額の欄は高さと幅を大きめにとる。 */
+
+.ks-paper p { margin: 0; }
+.ks-paper { overflow-wrap: anywhere; }
+
+.ks-copy { break-inside: avoid; }
+
+.ks-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6mm; padding-bottom: 2mm; border-bottom: 2pt solid #000; }
+.ks-title { font-size: 20pt; font-weight: 700; letter-spacing: .3em; line-height: 1.3; }
+.ks-shop { min-width: 0; font-size: 12pt; font-weight: 700; line-height: 1.4; text-align: right; }
+
+.ks-meta { display: flex; gap: 6mm; margin-top: 3mm; font-size: 10.5pt; }
+.ks-meta-item { display: flex; flex: 1 1 0; gap: 2mm; min-width: 0; border-bottom: .8pt solid #555; padding-bottom: 1mm; }
+.ks-meta-label { flex: 0 0 auto; font-weight: 700; }
+.ks-meta-value { min-width: 0; }
+
+.ks-body { display: flex; gap: 6mm; margin-top: 4mm; align-items: flex-start; }
+
+.ks-table, .ks-check-table { border-collapse: collapse; font-size: 10.5pt; }
+.ks-table { flex: 0 0 92mm; width: 92mm; }
+.ks-table th, .ks-table td, .ks-check-table th, .ks-check-table td { border: .8pt solid #000; height: 6.6mm; padding: 0 2mm; }
+.ks-head th { background: #eee; font-weight: 700; text-align: center; height: 6mm; }
+.ks-denom { width: 22mm; font-weight: 700; text-align: left; white-space: nowrap; }
+.ks-count { width: 26mm; text-align: right; }
+.ks-amount { text-align: right; }
+.ks-sum th { font-weight: 700; text-align: left; }
+.ks-sum td { border-top: 1.6pt solid #000; }
+.ks-cash .ks-num { font-weight: 700; font-size: 12pt; }
+.ks-num { font-variant-numeric: tabular-nums; }
+.ks-unit { margin-left: 1mm; font-size: 8.5pt; color: #333; }
+
+.ks-check { flex: 1 1 auto; min-width: 0; }
+.ks-check-title { font-size: 11pt; font-weight: 700; margin-bottom: 1.5mm !important; }
+.ks-check-table { width: 100%; }
+.ks-check-table th { font-size: 9pt; font-weight: 400; text-align: left; white-space: nowrap; }
+.ks-check-table td { width: 32mm; text-align: right; }
+.ks-c-diff .ks-num { font-weight: 700; }
+.ks-diffword { min-height: 6mm; margin-top: 1.5mm !important; font-size: 10.5pt; font-weight: 700; text-align: right; }
+
+.ks-stamps { display: flex; gap: 4mm; justify-content: flex-end; margin-top: 3mm; }
+.ks-stamp { display: flex; flex-direction: column; align-items: center; font-size: 8.5pt; }
+.ks-stamp-box { display: block; width: 18mm; height: 18mm; margin-top: 1mm; border: .8pt solid #000; }
+
+/* 1枚に2回分: A4 の印字できる高さ(297 − 上15 − 下8 = 274mm)を半分ずつ使う */
+.ks-two .ks-copy { height: 128mm; }
+.ks-cut { height: 0; margin: 8mm -16mm 8mm; border-top: .8pt dashed #777; }
+@media print {
+  .ks-cut { margin: 8mm 0; }
+}
+
+/* 入力: 金種の枚数は5列で並べる(スマホは2列) */
+.ks-in { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+@media (max-width: 520px) {
+  .ks-in { grid-template-columns: repeat(2, 1fr); }
+}
+.ks-total { margin: 8px 0 0; font-weight: 700; }
+
+/* 1回分のときは A4 を広く使い、手で書きやすいよう欄を高く・字を大きくする。
+   2026-11-30、A4 の PDF で測った: 2回分と同じ大きさのままだと紙の上から 105.5mm で終わっていた */
+.ks-paper:not(.ks-two) .ks-table th, .ks-paper:not(.ks-two) .ks-table td,
+.ks-paper:not(.ks-two) .ks-check-table th, .ks-paper:not(.ks-two) .ks-check-table td { height: 10mm; font-size: 12pt; }
+.ks-paper:not(.ks-two) .ks-check-table th { font-size: 10pt; }
+.ks-paper:not(.ks-two) .ks-table { flex-basis: 100mm; width: 100mm; }
+.ks-paper:not(.ks-two) .ks-title { font-size: 24pt; }
+.ks-paper:not(.ks-two) .ks-meta { margin-top: 5mm; font-size: 12pt; }
+.ks-paper:not(.ks-two) .ks-body { margin-top: 6mm; }
+.ks-paper:not(.ks-two) .ks-stamp-box { width: 22mm; height: 22mm; }
