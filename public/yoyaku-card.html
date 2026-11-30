@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>予約カードを無料で作成 — 次回予約を名刺サイズでA4に10枚</title>
+<meta name="description" content="美容室やサロンで、お会計のときに渡す次回予約カードを自分で作りたいですか。店名・連絡先・予約を書く行の数を選ぶと、名刺サイズのカードをA4に10枚並べたPDFにできる無料ツールです。登録不要で、入力内容は送信されません。">
+<meta property="og:title" content="予約カードを無料で作成 — 次回予約を名刺サイズでA4に10枚">
+<meta property="og:description" content="美容室やサロンで、お会計のときに渡す次回予約カードを自分で作りたいですか。店名・連絡先・予約を書く行の数を選ぶと、名刺サイズのカードをA4に10枚並べたPDFにできる無料ツールです。登録不要で、入力内容は送信されません。">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://invoice-tool-kohl.vercel.app/yoyaku-card">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/yoyaku-card.css">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<header class="site-header">
+  <p class="site-name">予約カードジェネレーター</p>
+  <p class="tagline">名刺サイズ・A4に10枚 / 登録不要 / <strong>入力内容は送信されません</strong></p>
+  <nav class="site-nav">
+    <a href="/">請求書をつくる</a>
+    <a href="/mitsumorisho">見積書をつくる</a>
+    <a href="/nohinsho">納品書をつくる</a>
+    <a href="/ryoshusho">領収書をつくる</a>
+    <a href="/soufujo">送付状をつくる</a>
+    <a href="/inshi">収入印紙を調べる</a>
+    <a href="/guide/">解説記事</a>
+    <a href="/kaigyo">開業の手順</a>
+  </nav>
+</header>
+
+<main class="layout">
+
+  <h1 class="page-title no-print">予約カードを無料で作成 — 次回予約を名刺サイズでA4に10枚</h1>
+
+  <!-- ============ 入力パネル ============ -->
+  <section class="editor no-print" aria-label="入力フォーム">
+
+    <details class="card" open>
+      <summary>1. 店名とカード名</summary>
+      <div class="grid2">
+        <label>店名(16字まで)
+          <input type="text" id="ycShop" placeholder="例: ヘアサロン こもれび">
+        </label>
+        <label>カード名(任意・10字まで)
+          <input type="text" id="ycTitle" placeholder="空けると「次回のご予約」">
+        </label>
+      </div>
+      <p class="hint">カード名は「ご予約カード」「次回ご来店日」などにも変えられます。</p>
+    </details>
+
+    <details class="card" open>
+      <summary>2. 予約を書く欄</summary>
+      <div class="grid2">
+        <label>予約を書く行
+          <select id="ycRows">
+            <option value="1">1行</option>
+            <option value="2">2行</option>
+            <option value="3">3行</option>
+          </select>
+        </label>
+        <label>「内容」の列
+          <select id="ycMenu">
+            <option value="on">つける(メニューや担当を手書き)</option>
+            <option value="off">つけない(日にちと時間だけ)</option>
+          </select>
+        </label>
+        <label>お名前の欄
+          <select id="ycName">
+            <option value="on">つける(手書きの下線と「様」)</option>
+            <option value="off">つけない</option>
+          </select>
+        </label>
+      </div>
+      <p class="hint">日にちと時間は<strong>紙に印字しません</strong>。「　月　日(　)」「　：　〜」の枠だけを刷り、お会計のときに手で書き入れて渡します。2行・3行にすると、1枚のカードで次の予約も続けて書けます。</p>
+    </details>
+
+    <details class="card" open>
+      <summary>3. 下に書くことと刷る紙</summary>
+      <div class="grid2">
+        <label>ひとこと(任意・30字まで)
+          <input type="text" id="ycNote" placeholder="例: ご都合が悪いときは前日までにお電話ください">
+        </label>
+        <label>下の1行目(30字まで)
+          <input type="text" id="ycInfo1" placeholder="例: TEL 03-1234-5678">
+        </label>
+        <label>下の2行目(任意・30字まで)
+          <input type="text" id="ycInfo2" placeholder="例: 10:00〜19:00 / 定休日 火曜">
+        </label>
+        <label>切り取り線
+          <select id="ycGuides">
+            <option value="on">つける(普通紙や厚紙に刷ってはさみで切る)</option>
+            <option value="off">つけない(ミシン目の入った名刺用紙に刷る)</option>
+          </select>
+        </label>
+      </div>
+      <p class="hint">91×55mm(名刺と同じ大きさ)のカードを、A4 縦に2列×5段で10枚並べます。空けた欄は紙に出ません。<strong>名刺用紙に刷る前に、必ず普通紙で1枚試し刷りして、用紙に重ねてずれを確かめてください。</strong>このツールは、お使いの用紙やプリンタに合うかを確かめていません。</p>
+    </details>
+
+    <div class="actions">
+      <button type="button" id="ycPrint" class="btn-main">PDFとして保存 / 印刷</button>
+      <button type="button" id="ycClear" class="btn-sub danger">入力をすべて消す</button>
+    </div>
+
+    <ul class="hint warn" id="ycProblems" hidden></ul>
+
+    <p class="privacy-note">
+      入力した内容は<strong>お使いのブラウザの中だけ</strong>で処理され、サーバーへ送信・保存されることはありません。
+      下書きはこの端末の localStorage に保存されます(「入力をすべて消す」で削除できます)。
+    </p>
+
+    <section class="card pro-card">
+      <h2>あわせて使うもの</h2>
+      <ul class="guide-links">
+        <li><a href="/point-card">ポイントカードをつくる(同じ大きさ・スタンプのマスを並べる)</a></li>
+        <li><a href="/meishi">名刺をつくる(同じ大きさ・A4に10枚)</a></li>
+        <li><a href="/eigyo-jikan">営業時間の張り紙をつくる(定休日を入口に貼る)</a></li>
+        <li><a href="/kaigyo">開業したらやること — 書類の順番</a></li>
+      </ul>
+    </section>
+
+  </section>
+
+  <!-- ============ プレビュー(印刷対象) ============ -->
+  <section class="yc-preview" aria-label="プレビュー">
+    <div id="ycSheet"></div>
+  </section>
+
+</main>
+
+<article class="article no-print">
+
+  <h2>次回予約カードは「いつ来るか」と「変えたいときの連絡先」の2つが載っていれば足ります</h2>
+  <p>お会計のときに次の予約を取ったら、お客様に<strong>日にちと時間を書いた紙</strong>を渡しておくと、忘れられにくくなります。カードに要るのは次の3つだけです。</p>
+  <ol>
+    <li><strong>日にちと時間</strong> — 曜日まで書くと、お客様が自分の予定と照らしやすい</li>
+    <li><strong>店名と電話番号</strong> — 都合が悪くなったお客様が、黙って来なくなる前に連絡できる</li>
+    <li><strong>内容(任意)</strong> — 「カット・カラー」「担当 山田」など。次に何をするか分かると、お客様も準備できる</li>
+  </ol>
+
+  <h2>書き方の例 — 開店したばかりの美容室</h2>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>欄</th><th>入れる例</th><th>考え方</th></tr></thead>
+    <tbody>
+      <tr><td>店名</td><td>ヘアサロン こもれび</td><td>看板と同じ名前にする</td></tr>
+      <tr><td>カード名</td><td>(空ける)</td><td>空けると「次回のご予約」</td></tr>
+      <tr><td>予約を書く行</td><td>2行</td><td>次の予約と、その次の予約まで1枚で</td></tr>
+      <tr><td>内容の列</td><td>つける</td><td>メニューと担当を手書きする</td></tr>
+      <tr><td>ひとこと</td><td>ご都合が悪いときは前日までにお電話ください</td><td>連絡してほしい時期を書く</td></tr>
+      <tr><td>下の2行</td><td>TEL / 営業時間・定休日</td><td>電話がつながる時間も添える</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>行を1行にするか、2〜3行にするか</h3>
+  <p>1行なら毎回新しいカードを渡します。字が大きく書けて見やすい一方、カードが増えます。2〜3行にすると、<strong>同じカードを持ってきてもらって次の予約を下の行に書き足せる</strong>ので、通ってくれるお客様には1枚で済みます。迷ったら2行から始めてください。</p>
+
+  <h2>自宅のプリンタで刷るときの手順</h2>
+  <ol>
+    <li>「PDFとして保存 / 印刷」を押し、<strong>用紙は A4、倍率は「100%」または「実際のサイズ」</strong>を選ぶ(「用紙に合わせる」にすると寸法がずれます)</li>
+    <li>まず<strong>普通紙で1枚</strong>刷り、名刺用紙に重ねて、枠の位置が合っているかを光にかざして確かめる</li>
+    <li>合っていたら名刺用紙か厚紙に刷る。ボールペンで書き入れるので、表面がつるつるしすぎない紙が向いています</li>
+  </ol>
+  <p>1枚の紙で10枚できます。100枚要るなら、印刷の画面で部数を10にします。</p>
+
+  <h2>このツールで扱わないこと</h2>
+  <p>このツールが作るのは、<strong>予約を手書きする枠と、入れた文字をカードの形に並べた紙そのもの</strong>までです。予約の受け付け・管理・空き状況の確認はしません。キャンセル料など取り消しの決まりが妥当かも判断しません。ロゴや絵は入れられません。お使いの名刺用紙やプリンタで位置が合うかも確かめていないので、試し刷りで確かめてください。</p>
+
+  <a class="cta" href="/kaigyo">
+    <strong>開業したらやること — 書類の順番</strong>
+    <span>見積書から領収書まで、仕事1件の流れに沿って無料のツールを並べています</span>
+  </a>
+
+</article>
+
+<footer class="site-footer">
+  <p><a href="/">請求書をつくる</a> ・ <a href="/mitsumorisho">見積書をつくる</a> ・ <a href="/ryoshusho">領収書をつくる</a> ・ <a href="/nohinsho">納品書をつくる</a> ・ <a href="/soufujo">送付状をつくる</a> ・ <a href="/inshi">収入印紙を調べる</a> ・ <a href="/legal">免責事項・プライバシー</a></p>
+  <p class="small">本サイトの記事は制度の一般的な説明であり、税務判断を行うものではありません。</p>
+  <p class="small sister">運営者の他のサイト:
+    <a href="https://seal-generator.vercel.app/">会社印ジェネレーター</a> ・
+    <a href="https://kougu-erabido.vercel.app/">工具えらび堂</a> ・
+    <a href="https://seido-web.vercel.app/">星導Seido</a> ・
+    <a href="https://www.amazon.co.jp/dp/B0HCW64VV7">書籍『ひとり社長・フリーランスの請求書&amp;インボイス実務』</a>
+  </p>
+</footer>
+
+<script src="/yoyaku-card-core.js"></script>
+<script src="/yoyaku-card.js"></script>
+</body>
+</html>
