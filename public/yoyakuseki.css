@@ -1,0 +1,83 @@
+/* ---------------------------------------------------------- 予約席の札(/yoyakuseki)
+
+   このページだけの規則を別ファイルに置く。
+   style.css の A4 の @page(余白つき)は請求書と送付状の紙面を実測で決めた値なので触らない。
+   札は紙の端からの位置そのものが折り目と切る位置になるので、名前付きページ @page yoyakuseki で余白0の A4 を持つ。
+
+   A4 縦を上下2つ(148.5mm ずつ)に分けて札2枚。札は真ん中(74.25mm)で山折り。
+   上の面は上下を逆さに刷る(yoyakuseki-core.js の LAYOUT と同じ値)。 */
+
+.ys-preview { display: flex; justify-content: center; overflow-x: auto; }
+
+.ys-paper {
+  box-sizing: border-box;
+  width: 210mm;
+  height: 297mm;
+  display: grid;
+  grid-template-rows: repeat(2, 148.5mm);
+  overflow: hidden; /* 逆さの面の小数点の端数で文書が1px伸び、白紙の2ページ目が出たため(2026-12-02 実測) */
+  background: #fff;
+  color: #000;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .12);
+}
+@media (max-width: 1400px) { .ys-paper { zoom: .72; } }
+@media (max-width: 900px) { .ys-paper { zoom: .45; } }
+
+.ys-card {
+  box-sizing: border-box;
+  width: 210mm;
+  height: 148.5mm;
+  display: grid;
+  grid-template-rows: repeat(2, 74.25mm);
+}
+
+.ys-face {
+  box-sizing: border-box;
+  height: 74.25mm;
+  padding: 8mm 14mm 7mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2.5mm;
+  text-align: center;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.ys-face p { margin: 0; }
+.ys-flip { transform: rotate(180deg); }
+
+/* 切り取り線(札と札の境目)と折り目(札の真ん中)。普通紙をはさみで切って折るときの目印 */
+.ys-guides .ys-card + .ys-card { border-top: .4pt dashed #999; }
+.ys-guides .ys-face + .ys-face { border-top: .4pt dotted #bbb; }
+
+.ys-title { font-size: 52pt; font-weight: 700; line-height: 1.1; letter-spacing: .12em; white-space: nowrap; }
+.ys-en { font-size: 11pt; font-weight: 700; line-height: 1; letter-spacing: .4em; }
+
+.ys-row { display: flex; justify-content: center; align-items: flex-end; gap: 10mm; font-size: 15pt; line-height: 1.3; white-space: nowrap; }
+.ys-name { display: flex; align-items: flex-end; gap: 1.5mm; }
+.ys-line { display: inline-block; width: 50mm; height: 7mm; border-bottom: .5pt solid #000; }
+.ys-time { white-space: pre; }
+
+.ys-bottom { display: flex; flex-direction: column; gap: .5mm; }
+.ys-note { font-size: 10pt; line-height: 1.3; white-space: nowrap; }
+.ys-shop { font-size: 10pt; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+
+/* ---------------------------------------------------------- 印刷 */
+
+@page yoyakuseki {
+  size: 210mm 297mm;
+  margin: 0;
+}
+
+@media print {
+  .ys-preview { display: block; overflow: visible; }
+  .ys-paper {
+    page: yoyakuseki;
+    zoom: 1;
+    box-shadow: none;
+    margin: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>予約席の札を無料で作成 — 二つ折りで立つ卓上札をA4で</title>
+<meta name="description" content="お店のテーブルに置く「予約席」の札を自分で作りたいですか。お名前や時間を入れると、二つ折りで立てて両側から読める卓上札を A4 1枚に2枚並べた PDF にできる無料ツールです。登録不要で、入力内容は送信されません。">
+<meta property="og:title" content="予約席の札を無料で作成 — 二つ折りで立つ卓上札をA4で">
+<meta property="og:description" content="お店のテーブルに置く「予約席」の札を自分で作りたいですか。お名前や時間を入れると、二つ折りで立てて両側から読める卓上札を A4 1枚に2枚並べた PDF にできる無料ツールです。登録不要で、入力内容は送信されません。">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://invoice-tool-kohl.vercel.app/yoyakuseki">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/yoyakuseki.css">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<header class="site-header">
+  <p class="site-name">予約席の札ジェネレーター</p>
+  <p class="tagline">二つ折りの卓上札・A4に2枚 / 登録不要 / <strong>入力内容は送信されません</strong></p>
+  <nav class="site-nav">
+    <a href="/">請求書をつくる</a>
+    <a href="/mitsumorisho">見積書をつくる</a>
+    <a href="/nohinsho">納品書をつくる</a>
+    <a href="/ryoshusho">領収書をつくる</a>
+    <a href="/soufujo">送付状をつくる</a>
+    <a href="/inshi">収入印紙を調べる</a>
+    <a href="/guide/">解説記事</a>
+    <a href="/kaigyo">開業の手順</a>
+  </nav>
+</header>
+
+<main class="layout">
+
+  <h1 class="page-title no-print">予約席の札を無料で作成 — 二つ折りで立つ卓上札をA4で</h1>
+
+  <!-- ============ 入力パネル ============ -->
+  <section class="editor no-print" aria-label="入力フォーム">
+
+    <details class="card" open>
+      <summary>1. 見出し</summary>
+      <div class="grid2">
+        <label>見出し(任意・6字まで)
+          <input type="text" id="ysTitle" placeholder="空けると「予約席」">
+        </label>
+        <label>英語の添え字
+          <select id="ysEnglish">
+            <option value="on">つける(RESERVED)</option>
+            <option value="off">つけない</option>
+          </select>
+        </label>
+      </div>
+      <p class="hint">見出しは「ご予約席」「貸切」「お連れ様席」などにも変えられます。</p>
+    </details>
+
+    <details class="card" open>
+      <summary>2. お名前と時間</summary>
+      <div class="grid2">
+        <label>お名前(任意・10字まで)
+          <input type="text" id="ysName" placeholder="例: 山田">
+        </label>
+        <label>時間(任意・10字まで)
+          <input type="text" id="ysTime" placeholder="例: 18:30〜">
+        </label>
+        <label>空けた欄
+          <select id="ysBlank">
+            <option value="on">手書きの欄を刷る(下線と「様」・「　：　〜」)</option>
+            <option value="off">何も刷らない</option>
+          </select>
+        </label>
+      </div>
+      <p class="hint">お名前の後ろには「様」がつきます。毎日使い回す札にするなら、お名前と時間を空けて<strong>手書きの欄</strong>を刷り、その日にペンで書き入れてください。</p>
+    </details>
+
+    <details class="card" open>
+      <summary>3. 下に書くことと刷る紙</summary>
+      <div class="grid2">
+        <label>ひとこと(任意・24字まで)
+          <input type="text" id="ysNote" placeholder="例: ご予約のお客様のお席です">
+        </label>
+        <label>店名(任意・16字まで)
+          <input type="text" id="ysShop" placeholder="例: 食堂 こもれび">
+        </label>
+        <label>折って向こう側になる面
+          <select id="ysBack">
+            <option value="same">表と同じに刷る(両側から読める)</option>
+            <option value="blank">白紙(壁ぎわの席に置く)</option>
+          </select>
+        </label>
+        <label>切り取り線と折り目
+          <select id="ysGuides">
+            <option value="on">つける(はさみで切って折る目印)</option>
+            <option value="off">つけない</option>
+          </select>
+        </label>
+      </div>
+      <p class="hint">A4 縦の紙を上下に切って札を2枚とります。1枚を真ん中で山折りにすると、幅21cm・高さ約7.4cmで立ちます。上の面は逆さに刷られていますが、<strong>折って立てると両側から正しい向きで読めます</strong>。空けた欄は紙に出ません。</p>
+    </details>
+
+    <div class="actions">
+      <button type="button" id="ysPrint" class="btn-main">PDFとして保存 / 印刷</button>
+      <button type="button" id="ysClear" class="btn-sub danger">入力をすべて消す</button>
+    </div>
+
+    <ul class="hint warn" id="ysProblems" hidden></ul>
+
+    <p class="privacy-note">
+      入力した内容は<strong>お使いのブラウザの中だけ</strong>で処理され、サーバーへ送信・保存されることはありません。
+      下書きはこの端末の localStorage に保存されます(「入力をすべて消す」で削除できます)。
+    </p>
+
+    <section class="card pro-card">
+      <h2>あわせて使うもの</h2>
+      <ul class="guide-links">
+        <li><a href="/yoyaku-card">予約カードをつくる(お会計のときに次の予約を書いて渡す)</a></li>
+        <li><a href="/eigyo-jikan">営業時間の張り紙をつくる(営業時間と定休日)</a></li>
+        <li><a href="/seiriken">整理券をつくる(開店の日に並ぶお客様へ)</a></li>
+        <li><a href="/kaigyo">開業したらやること — 書類の順番</a></li>
+      </ul>
+    </section>
+
+  </section>
+
+  <!-- ============ プレビュー(印刷対象) ============ -->
+  <section class="ys-preview" aria-label="プレビュー">
+    <div id="ysSheet"></div>
+  </section>
+
+</main>
+
+<article class="article no-print">
+
+  <h2>予約席の札は「この席は空いていない」が遠くから分かれば足ります</h2>
+  <p>予約の入った席に札を置いておくと、あとから来たお客様が座ってしまうのを防げます。お店の人が「そちらはご予約の席で…」と声をかける手間も減ります。札に要るのは次の3つだけです。</p>
+  <ol>
+    <li><strong>大きな「予約席」の文字</strong> — 入口から見て読める大きさ。このツールは見出しを約1.8cm角で刷ります</li>
+    <li><strong>お名前(任意)</strong> — 予約したお客様が自分の席だと分かる。ほかのお客様に名前を見せたくないときは空けます</li>
+    <li><strong>時間(任意)</strong> — 「18:30〜」と書いておくと、それまで別のお客様を短く案内できるか判断しやすい</li>
+  </ol>
+
+  <h2>書き方の例 — 開店したばかりの食堂</h2>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>欄</th><th>入れる例</th><th>考え方</th></tr></thead>
+    <tbody>
+      <tr><td>見出し</td><td>(空ける)</td><td>空けると「予約席」</td></tr>
+      <tr><td>英語の添え字</td><td>つける</td><td>旅行のお客様にも伝わる</td></tr>
+      <tr><td>お名前・時間</td><td>(空ける)</td><td>手書きの欄を刷り、毎日書き入れて使い回す</td></tr>
+      <tr><td>ひとこと</td><td>ご予約のお客様のお席です</td><td>座ろうとした人への説明</td></tr>
+      <tr><td>店名</td><td>食堂 こもれび</td><td>看板と同じ名前にする</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>お名前を刷るか、手書きにするか</h3>
+  <p>宴会や記念日の予約で、その日だけの札にするなら<strong>お名前を入れて刷る</strong>と丁寧に見えます。毎日いくつもの予約が入るなら、お名前と時間を空けて手書きの欄を刷り、<strong>厚紙に刷って何度も使う</strong>ほうが手間がかかりません。こすると消えるペンで書くと、同じ札を翌日も使えます。</p>
+
+  <h2>自宅のプリンタで刷って立てる手順</h2>
+  <ol>
+    <li>「PDFとして保存 / 印刷」を押し、<strong>用紙は A4、倍率は「100%」または「実際のサイズ」</strong>を選ぶ(「用紙に合わせる」にすると折り目の位置がずれます)</li>
+    <li>まず<strong>普通紙で1枚</strong>試し刷りして、文字の向きと折り目の位置を確かめる</li>
+    <li>厚紙(はがきくらいの厚さ)に刷り、真ん中の破線ではさみで切って札を2枚にする</li>
+    <li>それぞれ真ん中の点線で山折りにして、テーブルに立てる</li>
+  </ol>
+  <p>普通紙だと倒れやすいので、厚紙に刷るか、内側に厚紙をはさんでください。</p>
+
+  <h2>このツールで扱わないこと</h2>
+  <p>このツールが作るのは、<strong>入れた文字を二つ折りの札の形に並べた紙そのもの</strong>までです。予約の受け付け・管理・席の割り当てはしません。ロゴや絵は入れられません。お使いの用紙やプリンタで折り目の位置が合うかも確かめていないので、試し刷りで確かめてください。</p>
+
+  <a class="cta" href="/kaigyo">
+    <strong>開業したらやること — 書類の順番</strong>
+    <span>見積書から領収書まで、仕事1件の流れに沿って無料のツールを並べています</span>
+  </a>
+
+</article>
+
+<footer class="site-footer">
+  <p><a href="/">請求書をつくる</a> ・ <a href="/mitsumorisho">見積書をつくる</a> ・ <a href="/ryoshusho">領収書をつくる</a> ・ <a href="/nohinsho">納品書をつくる</a> ・ <a href="/soufujo">送付状をつくる</a> ・ <a href="/inshi">収入印紙を調べる</a> ・ <a href="/legal">免責事項・プライバシー</a></p>
+  <p class="small">本サイトの記事は制度の一般的な説明であり、税務判断を行うものではありません。</p>
+  <p class="small sister">運営者の他のサイト:
+    <a href="https://seal-generator.vercel.app/">会社印ジェネレーター</a> ・
+    <a href="https://kougu-erabido.vercel.app/">工具えらび堂</a> ・
+    <a href="https://seido-web.vercel.app/">星導Seido</a> ・
+    <a href="https://www.amazon.co.jp/dp/B0HCW64VV7">書籍『ひとり社長・フリーランスの請求書&amp;インボイス実務』</a>
+  </p>
+</footer>
+
+<script src="/yoyakuseki-core.js"></script>
+<script src="/yoyakuseki.js"></script>
+</body>
+</html>

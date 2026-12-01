@@ -58,6 +58,7 @@ const NO_EXIT_PAGES = [
   'anketo.html',
   'kinshu.html',
   'yoyaku-card.html',
+  'yoyakuseki.html',
   'aisatsujo.html',
   'inshi.html',
   'legal.html',
