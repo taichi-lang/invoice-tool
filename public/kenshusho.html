@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>検収書を無料で作成 — 品名と合否を並べてA4でPDF</title>
+<meta name="description" content="納品された物を確かめたあとに出す検収書を、ワードやエクセルなしで作りたいですか。検収日と、確かめた物の品名・数量・合格/不合格を入れると、検収印の枠つきのA4の検収書をPDFにできる無料ツールです。入力内容は送信されません。">
+<meta property="og:title" content="検収書を無料で作成 — 品名と合否を並べてA4でPDF">
+<meta property="og:description" content="納品された物を確かめたあとに出す検収書を、ワードやエクセルなしで作りたいですか。検収日と、確かめた物の品名・数量・合格/不合格を入れると、検収印の枠つきのA4の検収書をPDFにできる無料ツールです。入力内容は送信されません。">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://invoice-tool-kohl.vercel.app/kenshusho">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/kenshusho.css">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<header class="site-header">
+  <p class="site-name">検収書ジェネレーター</p>
+  <p class="tagline">「確かめました」を伝える1枚 / 登録不要 / <strong>入力内容は送信されません</strong></p>
+  <nav class="site-nav">
+    <a href="/">請求書をつくる</a>
+    <a href="/mitsumorisho">見積書をつくる</a>
+    <a href="/nohinsho">納品書をつくる</a>
+    <a href="/ryoshusho">領収書をつくる</a>
+    <a href="/soufujo">送付状をつくる</a>
+    <a href="/inshi">収入印紙を調べる</a>
+    <a href="/guide/">解説記事</a>
+    <a href="/kaigyo">開業の手順</a>
+  </nav>
+</header>
+
+<main class="layout">
+
+  <h1 class="page-title no-print">検収書を無料で作成 — 品名と合否を並べてA4でPDF</h1>
+
+  <!-- ============ 入力パネル ============ -->
+  <section class="editor no-print" aria-label="入力フォーム">
+
+    <details class="card" open>
+      <summary>1. だれの納品を確かめたか</summary>
+      <div class="grid2">
+        <label>宛先(納品してくれた相手)
+          <input type="text" id="ksTo" placeholder="株式会社○○">
+        </label>
+        <label>敬称
+          <select id="ksHonorific">
+            <option value="御中">御中</option>
+            <option value="様">様</option>
+          </select>
+        </label>
+        <label>検収した側(あなた)の名前
+          <input type="text" id="ksFrom" placeholder="山田デザイン事務所">
+        </label>
+        <label>住所・電話・メール(任意)
+          <input type="text" id="ksFromAddress" placeholder="東京都○○区… / 03-0000-0000">
+        </label>
+        <label>担当者(任意)
+          <input type="text" id="ksPerson" placeholder="山田 太郎">
+        </label>
+        <label>発行日
+          <input type="date" id="ksIssueDate">
+        </label>
+      </div>
+    </details>
+
+    <details class="card" open>
+      <summary>2. いつ届き、いつ確かめ終えたか</summary>
+      <div class="grid2">
+        <label>検収日(中身を確かめ終えた日)
+          <input type="date" id="ksInspectedDate">
+        </label>
+        <label>納品日(届いた日・任意)
+          <input type="date" id="ksDeliveredDate">
+        </label>
+        <label>件名(任意)
+          <input type="text" id="ksSubject" placeholder="例: 事務所用パソコン一式">
+        </label>
+        <label>注文書・納品書の番号(任意)
+          <input type="text" id="ksRefNo" placeholder="例: N-2026-0456">
+        </label>
+      </div>
+      <p class="hint">空けた欄は、紙でも空欄のまま出ます。<strong>届いた物が注文どおりかは、このツールでは判断しません</strong>(品物と注文書・納品書を見比べて、あなたが確かめた結果を書く紙です)。</p>
+    </details>
+
+    <details class="card" open>
+      <summary>3. 確かめた物(1行に1件・10行まで)</summary>
+      <div id="ksRows"></div>
+      <button type="button" id="ksAdd" class="btn-sub">行を1つ足す(10行まで)</button>
+      <p class="hint">結果は「合格」「不合格」「空欄」から選びます。空欄にすると、刷ったあとに手で書けます(空欄を合格とはみなしません)。金額の欄はありません。お金のやりとりは<a href="/">請求書</a>と<a href="/ryoshusho">領収書</a>で行います。</p>
+    </details>
+
+    <details class="card" open>
+      <summary>4. 備考と検収印の枠</summary>
+      <div class="grid2">
+        <label>備考(任意)
+          <input type="text" id="ksNote" placeholder="例: 2行目は画面に傷があったため交換をお願いします">
+        </label>
+        <label>検収印の枠(検収した側がはんこを押す場所)
+          <select id="ksStamp">
+            <option value="on">つける</option>
+            <option value="off">つけない</option>
+          </select>
+        </label>
+      </div>
+      <p class="hint">検収印の枠の中は、いつも空欄で出ます。刷ったあとに手ではんこを押すための枠です。</p>
+    </details>
+
+    <div class="actions">
+      <button type="button" id="ksPrint" class="btn-main">PDFとして保存 / 印刷</button>
+      <button type="button" id="ksClear" class="btn-sub danger">入力をすべて消す</button>
+    </div>
+
+    <ul class="hint warn" id="ksProblems" hidden></ul>
+
+    <p class="privacy-note">
+      入力した内容は<strong>お使いのブラウザの中だけ</strong>で処理され、サーバーへ送信・保存されることはありません。
+      下書きはこの端末の localStorage に保存されます(「入力をすべて消す」で削除できます)。
+    </p>
+
+    <section class="card pro-card">
+      <h2>あわせて使うもの</h2>
+      <ul class="guide-links">
+        <li><a href="/juryosho">受領書をつくる(受け取ったことだけを伝えるとき)</a></li>
+        <li><a href="/nohinsho">納品書をつくる(品物を渡す側の1枚)</a></li>
+        <li><a href="/hacchusho">発注書をつくる(注文するときの1枚)</a></li>
+        <li><a href="/kaigyo">開業したらやること — 書類の順番</a></li>
+      </ul>
+    </section>
+
+  </section>
+
+  <!-- ============ プレビュー(印刷対象) ============ -->
+  <section class="preview" aria-label="プレビュー">
+    <div id="ksSheet"></div>
+  </section>
+
+</main>
+
+<article class="article no-print">
+
+  <h2>検収書は、「中身を確かめました」を紙に残す1枚</h2>
+  <p>注文したパソコンが届いた。頼んでいたホームページが納品された。そのあとで、<strong>注文した側が中身を確かめ、「注文どおりでした」と相手に返す紙</strong>が検収書です。</p>
+  <p>受け取っただけの段階で出すのは<a href="/juryosho">受領書</a>です。検収書はその一歩先で、<strong>数がそろっているか、動くか、傷がないかを見たあと</strong>に出します。納品した側は、検収書が届くと請求書を出す、という段取りにしていることがよくあります。</p>
+  <p>書く欄は6つです。</p>
+  <ol>
+    <li><strong>宛先</strong> — 納品してくれた相手の名前。会社なら「御中」、個人なら「様」</li>
+    <li><strong>検収日</strong> — 中身を確かめ終えた日。品物が届いた日(納品日)とは別の日になることがあります</li>
+    <li><strong>検収した側の名前</strong> — あなたの屋号や会社名</li>
+    <li><strong>品名と数量</strong> — 何を、いくつ確かめたかを1行に1件ずつ</li>
+    <li><strong>結果</strong> — 1行ごとに「合格」か「不合格」</li>
+    <li><strong>検収印</strong> — 検収した側のはんこを押す枠</li>
+  </ol>
+
+  <h2>書き方の例 — 事務所のパソコンが届いたとき</h2>
+  <p>12月1日に届いたパソコン一式を、12月3日までに確かめた場合の例です。</p>
+
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>欄</th><th>書くこと</th></tr></thead>
+    <tbody>
+      <tr><td>検収日</td><td>2026年12月3日</td></tr>
+      <tr><td>納品日</td><td>2026年12月1日</td></tr>
+      <tr><td>件名</td><td>事務所用パソコン一式</td></tr>
+      <tr><td>注文書・納品書の番号</td><td>N-2026-0456</td></tr>
+      <tr><td>品名(1行目)</td><td>業務用ノートパソコン 3 台 合格</td></tr>
+      <tr><td>品名(2行目)</td><td>液晶モニター 24型 3 台 不合格</td></tr>
+      <tr><td>品名(3行目)</td><td>初期設定作業 1 式 合格</td></tr>
+      <tr><td>備考</td><td>2行目は画面に傷があったため交換をお願いします</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>不合格があったら、備考に理由を書く</h3>
+  <p>1つでも注文どおりでない物があれば、その行を「不合格」にして、<strong>どこがどう違ったかを備考に一言</strong>書きます。相手はそれを見て、交換や作り直しの段取りを始めます。紙を返すだけでなく、電話やメールでも伝えておくと行き違いがありません。</p>
+
+  <h3>形のない納品(作業・データ)も同じ紙で書ける</h3>
+  <p>ホームページの制作や、機械の据え付けのような作業も、品名に「初期設定作業」「トップページ制作」と書けば同じ紙で扱えます。数量は「1」、単位は「式」のように書きます(数量と単位は空けたままでも出せます)。</p>
+
+  <h2>受領書・検収書・領収書の違い</h2>
+  <p>名前が似た紙が3つあります。<strong>「何を受け取ったか」と「どこまで確かめたか」</strong>で分かれます。</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>紙の名前</th><th>伝えること</th></tr></thead>
+    <tbody>
+      <tr><td><a href="/juryosho">受領書</a></td><td>品物や書類を<strong>受け取った</strong></td></tr>
+      <tr><td>検収書</td><td>受け取った物の中身を確かめて、<strong>注文どおりだった(または違った)</strong></td></tr>
+      <tr><td><a href="/ryoshusho">領収書</a></td><td><strong>お金</strong>を受け取った</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>このページで作れるのは、まん中の検収書です。</p>
+
+  <h2>控えを残したいときは、2枚刷る</h2>
+  <p>検収書は相手に渡してしまう紙です。手元にも残したいときは、<strong>同じものを2枚刷り、1枚を控えとして取っておきます</strong>。PDFで送るときは、送ったPDFをそのまま保存しておけば控えになります。</p>
+  <ul>
+    <li><strong>紙で返すとき。</strong>検収印の枠にはんこを押して、郵送で返します</li>
+    <li><strong>メールで返すとき。</strong>PDFを添付します。はんこが要らない取引なら、検収印の枠を「つけない」にすると枠ごと消えます</li>
+    <li><strong>相手から検収書の書式を渡されたとき。</strong>相手の紙を使います。このページの紙は、書式が決まっていないときのためのものです</li>
+  </ul>
+
+  <h2>このツールで扱わないこと</h2>
+  <p>このツールが作るのは、<strong>確かめた物の名前と数と結果を並べて相手に伝える紙そのもの</strong>までです。金額の計算はしません。届いた物が本当に注文どおりか、この紙を出したことで契約上の検収が済んだことになるか、支払いの期日がいつから数え始まるか、不合格のときにだれが費用を持つか、この紙に収入印紙が要るか、取引に下請法やフリーランス法などの決まりがかかるかは扱いません。どれも契約の中身と個別の事情で変わり、ここで一律に決められないためです。一般的な説明であり、個別の判断は専門家にご確認ください。</p>
+
+  <a class="cta" href="/juryosho">
+    <strong>受領書をつくる</strong>
+    <span>まだ中身を確かめていないときは、受け取ったことだけを伝える1枚</span>
+  </a>
+
+</article>
+
+<footer class="site-footer">
+  <p><a href="/">請求書をつくる</a> ・ <a href="/mitsumorisho">見積書をつくる</a> ・ <a href="/ryoshusho">領収書をつくる</a> ・ <a href="/nohinsho">納品書をつくる</a> ・ <a href="/soufujo">送付状をつくる</a> ・ <a href="/inshi">収入印紙を調べる</a> ・ <a href="/legal">免責事項・プライバシー</a></p>
+  <p class="small">本サイトの記事は制度の一般的な説明であり、税務判断を行うものではありません。</p>
+  <p class="small sister">運営者の他のサイト:
+    <a href="https://seal-generator.vercel.app/">会社印ジェネレーター</a> ・
+    <a href="https://kougu-erabido.vercel.app/">工具えらび堂</a> ・
+    <a href="https://seido-web.vercel.app/">星導Seido</a> ・
+    <a href="https://www.amazon.co.jp/dp/B0HCW64VV7">書籍『ひとり社長・フリーランスの請求書&amp;インボイス実務』</a>
+  </p>
+</footer>
+
+<script src="/shukkin-core.js"></script>
+<script src="/kenshusho-core.js"></script>
+<script src="/kenshusho.js"></script>
+</body>
+</html>
