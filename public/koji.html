@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工事のお知らせを無料で作成 — 近隣への案内文をA4で</title>
+<meta name="description" content="店の内装工事や改装の前に、近隣へ配る工事のお知らせを作りたいですか。工事の場所・期間・作業の時間・連絡先を入れると、曜日と日数を添えた案内文をA4でPDFにできる無料ツールです。入力内容は送信されません。">
+<meta property="og:title" content="工事のお知らせを無料で作成 — 近隣への案内文をA4で">
+<meta property="og:description" content="店の内装工事や改装の前に、近隣へ配る工事のお知らせを作りたいですか。工事の場所・期間・作業の時間・連絡先を入れると、曜日と日数を添えた案内文をA4でPDFにできる無料ツールです。入力内容は送信されません。">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://invoice-tool-kohl.vercel.app/koji">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/koji.css">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<header class="site-header">
+  <p class="site-name">工事のお知らせジェネレーター</p>
+  <p class="tagline">近隣に配る1枚 / 登録不要 / <strong>入力内容は送信されません</strong></p>
+  <nav class="site-nav">
+    <a href="/">請求書をつくる</a>
+    <a href="/mitsumorisho">見積書をつくる</a>
+    <a href="/nohinsho">納品書をつくる</a>
+    <a href="/ryoshusho">領収書をつくる</a>
+    <a href="/soufujo">送付状をつくる</a>
+    <a href="/inshi">収入印紙を調べる</a>
+    <a href="/guide/">解説記事</a>
+    <a href="/kaigyo">開業の手順</a>
+  </nav>
+</header>
+
+<main class="layout">
+
+  <h1 class="page-title no-print">工事のお知らせを無料で作成 — 近隣への案内文をA4で</h1>
+
+  <!-- ============ 入力パネル ============ -->
+  <section class="editor no-print" aria-label="入力フォーム">
+
+    <details class="card" open>
+      <summary>1. 見出しと宛名</summary>
+      <div class="grid2">
+        <label>見出しをえらぶ
+          <select id="kjTitlePreset">
+            <option value="工事のお知らせ">工事のお知らせ</option>
+            <option value="内装工事のお知らせ">内装工事のお知らせ</option>
+            <option value="改装工事のお知らせ">改装工事のお知らせ</option>
+            <option value="解体工事のお知らせ">解体工事のお知らせ</option>
+            <option value="custom">自分で書く</option>
+          </select>
+        </label>
+        <label>見出し(「自分で書く」のとき・16字まで)
+          <input type="text" id="kjTitleCustom" placeholder="例: 看板取り付け工事のお知らせ">
+        </label>
+        <label>宛名(20字まで)
+          <input type="text" id="kjTo" placeholder="近隣の皆様へ">
+        </label>
+        <label>お知らせの日付(任意)
+          <input type="date" id="kjIssueDate">
+        </label>
+      </div>
+    </details>
+
+    <details class="card" open>
+      <summary>2. どこで、いつ工事をするか</summary>
+      <div class="grid2">
+        <label>工事の名前(任意・30字まで)
+          <input type="text" id="kjName" placeholder="例: カフェ開店に伴う内装工事">
+        </label>
+        <label>工事の場所(40字まで)
+          <input type="text" id="kjPlace" placeholder="例: 〇〇ビル1階(〇〇町1-2-3)">
+        </label>
+        <label>工事の最初の日
+          <input type="date" id="kjStartDate">
+        </label>
+        <label>工事の最後の日(1日だけなら空けたまま)
+          <input type="date" id="kjEndDate">
+        </label>
+        <label>作業を始める時刻(任意)
+          <input type="time" id="kjStartTime">
+        </label>
+        <label>作業を終える時刻(任意)
+          <input type="time" id="kjEndTime">
+        </label>
+        <label>作業をしない日(任意・30字まで)
+          <input type="text" id="kjOffDays" placeholder="例: 日曜日・祝日">
+        </label>
+        <label>工事の内容(任意・80字まで)
+          <input type="text" id="kjDetail" placeholder="例: 12月7日から9日は解体のため、大きな音が出ます。">
+        </label>
+      </div>
+      <p class="hint">曜日と日数は、入れた日付から自動で出します。日数は最初の日から最後の日までを数え、<strong>作業をしない日は引きません</strong>。その日が祝日かどうかも、このツールでは判断しません。</p>
+    </details>
+
+    <details class="card" open>
+      <summary>3. だれが出すか・連絡先</summary>
+      <div class="grid2">
+        <label>発注した側の名前(店や事務所)
+          <input type="text" id="kjOwner" placeholder="例: カフェ山田">
+        </label>
+        <label>発注した側の連絡先(任意)
+          <input type="text" id="kjOwnerContact" placeholder="例: 電話 03-0000-0000">
+        </label>
+        <label>工事をする会社の名前(任意)
+          <input type="text" id="kjBuilder" placeholder="例: 〇〇工務店">
+        </label>
+        <label>工事をする会社の連絡先(任意)
+          <input type="text" id="kjBuilderContact" placeholder="例: 担当 佐藤 電話 03-0000-0000">
+        </label>
+      </div>
+      <p class="hint">連絡先は、どちらか1つは入れてください。音や車のことで困った人が、だれに言えばよいか分かるようにするためです。空けた欄は、紙に出ません。</p>
+    </details>
+
+    <div class="actions">
+      <button type="button" id="kjPrint" class="btn-main">PDFとして保存 / 印刷</button>
+      <button type="button" id="kjClear" class="btn-sub danger">入力をすべて消す</button>
+    </div>
+
+    <ul class="hint warn" id="kjProblems" hidden></ul>
+
+    <p class="privacy-note">
+      入力した内容は<strong>お使いのブラウザの中だけ</strong>で処理され、サーバーへ送信・保存されることはありません。
+      下書きはこの端末の localStorage に保存されます(「入力をすべて消す」で削除できます)。
+    </p>
+
+    <section class="card pro-card">
+      <h2>あわせて使うもの</h2>
+      <ul class="guide-links">
+        <li><a href="/aisatsujo">開業挨拶状をはがきに刷る(開業を知らせる1枚)</a></li>
+        <li><a href="/kyugyo">休業のお知らせをつくる(改装で店を閉めるとき)</a></li>
+        <li><a href="/eigyo-jikan">営業時間の張り紙をつくる(開店してから入口に貼る)</a></li>
+        <li><a href="/kaigyo">開業したらやること — 書類の順番</a></li>
+      </ul>
+    </section>
+
+  </section>
+
+  <!-- ============ プレビュー(印刷対象) ============ -->
+  <section class="preview" aria-label="プレビュー">
+    <div id="kjSheet"></div>
+  </section>
+
+</main>
+
+<article class="article no-print">
+
+  <h2>工事のお知らせは、「いつ・何時から・だれに言えばよいか」を書く</h2>
+  <p>店を開く前の内装工事や改装では、音やほこり、資材を運ぶ車で、近所の人に迷惑をかけます。近隣へ配るお知らせで読む人が知りたいのは、<strong>「いつからいつまで続くのか」「朝は何時から音がするのか」「困ったらだれに言えばよいのか」</strong>の3つです。</p>
+  <p>書くことは5つです。</p>
+  <ol>
+    <li><strong>工事の場所</strong> — 建物の名前と階まで書く</li>
+    <li><strong>工事の期間</strong> — 最初の日と最後の日に曜日を添える</li>
+    <li><strong>作業の時間</strong> — 何時に始めて何時に終えるか</li>
+    <li><strong>作業をしない日</strong> — 日曜日・祝日など</li>
+    <li><strong>連絡先</strong> — 発注した店と工事をする会社。少なくともどちらか1つ</li>
+  </ol>
+
+  <h2>書き方の例 — 店を開く前に、13日間の内装工事をするとき</h2>
+  <p>12月7日から19日まで、カフェの内装工事をする場合の例です。</p>
+
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>欄</th><th>書くこと</th></tr></thead>
+    <tbody>
+      <tr><td>見出し</td><td>内装工事のお知らせ</td></tr>
+      <tr><td>宛名</td><td>近隣の皆様へ</td></tr>
+      <tr><td>工事の名前</td><td>カフェ開店に伴う内装工事</td></tr>
+      <tr><td>工事の場所</td><td>〇〇ビル1階</td></tr>
+      <tr><td>工事の期間</td><td>2026年12月7日(月)から2026年12月19日(土)まで(13日間)</td></tr>
+      <tr><td>作業の時間</td><td>9時から18時まで</td></tr>
+      <tr><td>作業をしない日</td><td>日曜日</td></tr>
+      <tr><td>工事の内容</td><td>12月7日から9日は解体のため、大きな音が出ます。</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>音が大きい日は、日にちを分けて書く</h3>
+  <p>解体や床をはがす作業は、ほかの日より大きな音が出ます。<strong>「工事の内容」の欄に、音が大きい日だけを書き出す</strong>と、近所の人はその日に合わせて予定を組めます。全部の日が同じようにうるさいと思われるより、苦情は減ります。</p>
+
+  <h3>日数は、作業をしない日も含めて数える</h3>
+  <p>このページの日数は、最初の日から最後の日までの暦の日数です。上の例は日曜日に作業をしませんが、紙には「13日間」と出ます。作業をする日だけを数えたいときは、「工事の内容」の欄に書き足します。</p>
+
+  <h2>いつ配るか、どこに配るか</h2>
+  <p>何日前までに配る、という一律の決まりはありません。<strong>近所の人が予定を立てられるよう、工事が始まる前に余裕をもって配ります</strong>。</p>
+  <ul>
+    <li><strong>両隣と向かい、上下の階。</strong>音と振動がいちばん届く相手です。ポストに入れるか、手渡しします</li>
+    <li><strong>建物の管理会社やオーナー。</strong>貸店舗なら、配る前に工事の時間帯の決まりを確かめます。建物ごとに、作業してよい時間が決まっていることがあります</li>
+    <li><strong>建物の掲示板。</strong>同じ紙を1枚貼っておくと、ポストを見ない人にも届きます</li>
+  </ul>
+  <p>工事会社がお知らせを配ってくれることもあります。<strong>その場合も、発注した店の名前と連絡先が入っているかを確かめておく</strong>と、開店してからの近所付き合いが楽になります。</p>
+
+  <h2>このツールで扱わないこと</h2>
+  <p>このツールが作るのは、<strong>工事の予定を知らせる紙そのもの</strong>までです。工事に届出や許可が要るかどうか(騒音や振動の規制、道路を使うときの許可など)、作業してよい時間帯、何日前に知らせるべきかは扱いません。どれも工事の種類や地域、建物の決まりで変わり、ここで一律に決められないためです。一般的な説明であり、個別の判断は工事会社や自治体、建物の管理会社にご確認ください。</p>
+
+  <a class="cta" href="/kaigyo">
+    <strong>開業したらやること — 書類の順番</strong>
+    <span>見積書から領収書まで、仕事1件の流れに沿って無料のツールを並べています</span>
+  </a>
+
+</article>
+
+<footer class="site-footer">
+  <p><a href="/">請求書をつくる</a> ・ <a href="/mitsumorisho">見積書をつくる</a> ・ <a href="/ryoshusho">領収書をつくる</a> ・ <a href="/nohinsho">納品書をつくる</a> ・ <a href="/soufujo">送付状をつくる</a> ・ <a href="/inshi">収入印紙を調べる</a> ・ <a href="/legal">免責事項・プライバシー</a></p>
+  <p class="small">本サイトの記事は制度の一般的な説明であり、税務判断を行うものではありません。</p>
+  <p class="small sister">運営者の他のサイト:
+    <a href="https://seal-generator.vercel.app/">会社印ジェネレーター</a> ・
+    <a href="https://kougu-erabido.vercel.app/">工具えらび堂</a> ・
+    <a href="https://seido-web.vercel.app/">星導Seido</a> ・
+    <a href="https://www.amazon.co.jp/dp/B0HCW64VV7">書籍『ひとり社長・フリーランスの請求書&amp;インボイス実務』</a>
+  </p>
+</footer>
+
+<script src="/koji-core.js"></script>
+<script src="/koji.js"></script>
+</body>
+</html>

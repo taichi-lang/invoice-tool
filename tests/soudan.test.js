@@ -60,6 +60,7 @@ const NO_EXIT_PAGES = [
   'yoyaku-card.html',
   'yoyakuseki.html',
   'kenshusho.html',
+  'koji.html',
   'aisatsujo.html',
   'inshi.html',
   'legal.html',
