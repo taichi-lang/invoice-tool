@@ -61,6 +61,7 @@ const NO_EXIT_PAGES = [
   'yoyakuseki.html',
   'kenshusho.html',
   'koji.html',
+  'oreijo.html',
   'aisatsujo.html',
   'inshi.html',
   'legal.html',

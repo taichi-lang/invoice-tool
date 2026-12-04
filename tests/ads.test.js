@@ -70,6 +70,7 @@ const NO_AD_PAGES = [
   'yoyakuseki.html',
   'kenshusho.html',
   'koji.html',
+  'oreijo.html',
   'aisatsujo.html',
   'inshi.html',
   'legal.html',
