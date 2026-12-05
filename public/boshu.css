@@ -1,0 +1,50 @@
+/* ---------------------------------------------------------- スタッフ募集の張り紙(/boshu)
+
+   このページだけの規則を別ファイルに置く。
+   用紙は A4 縦1枚で、style.css の .paper と @page をそのまま使う。**ここでは @page を持たない。**
+   店の入口やガラス戸に貼り、通りから読む紙なので、見出しと給与と連絡先をいちばん大きくする。
+   2026-12-06 実測(Playwright・幅794px・print 媒体・A4 の PDF を PyMuPDF で読み戻し):
+   最悪入力(全欄を上限まで全角「国」)・書き方の例・白紙の3通りとも1ページ。
+   最初の値(見出し44pt固定・表14pt)では最悪入力が2ページに割れた。長い見出しを34ptに下げ、表を13ptにして収めた。
+   最悪入力の最下行は下端から45.6mm。 */
+
+.bs-paper p { margin: 0; }
+.bs-paper { overflow-wrap: anywhere; display: flex; flex-direction: column; }
+
+.bs-title {
+  margin-top: 6mm !important;
+  padding: 6mm 0;
+  border-top: 3pt solid #000;
+  border-bottom: 3pt solid #000;
+  text-align: center;
+  font-size: 44pt;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: .06em;
+}
+/* 9字以上の見出し(「アルバイト・パート募集」11字など)は1行に収まる大きさに下げる */
+.bs-title.bs-title-long { font-size: 34pt; letter-spacing: .02em; }
+
+.bs-message { margin-top: 7mm !important; text-align: center; font-size: 15pt; font-weight: 700; line-height: 1.6; }
+
+.bs-table { width: 100%; margin-top: 8mm; border-collapse: collapse; table-layout: fixed; }
+.bs-table th, .bs-table td {
+  border: 1pt solid #000;
+  padding: 2.6mm 3.2mm;
+  vertical-align: middle;
+  font-size: 13pt;
+  line-height: 1.5;
+  text-align: left;
+  white-space: pre-line;
+}
+.bs-table th { width: 34mm; font-weight: 700; background: #f2f2f2; }
+.bs-row-pay td { font-size: 17pt; font-weight: 700; }
+
+.bs-foot { margin-top: 8mm; text-align: center; }
+.bs-howto { font-size: 13pt; line-height: 1.6; }
+.bs-shop { margin-top: 5mm !important; font-size: 20pt; font-weight: 700; line-height: 1.4; }
+.bs-contact { margin-top: 2mm !important; font-size: 18pt; font-weight: 700; line-height: 1.4; }
+
+@media print {
+  .bs-table th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
